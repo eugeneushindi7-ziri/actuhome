@@ -1,0 +1,613 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "./theme.css";
+
+@theme {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  /* Titres et prix : serif de prestige (identité « grande agence internationale »). */
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Couleurs du logo ActuHome (v2) : bg-brand-nuit, text-brand-orange, etc. */
+  --color-brand-nuit: #0B1F3A;
+  --color-brand-orange: #F5821F;
+  --color-brand-orange-dark: #D9620B;
+  --color-brand-navy: #1E3A5F;
+  --color-brand-ink: #0F172A;
+  --color-brand-slate: #64748B;
+  --color-brand-bg: #FAF8F5;
+  --color-brand-ivory: #FAF8F5;
+  --color-brand-champagne: #E8D3A3;
+
+  /* Neutres clairs réchauffés (fonds, bordures, séparateurs) : ivoire et pierre plutôt que gris bleuté. */
+  --color-slate-50: #F8F6F2;
+  --color-slate-100: #F2EEE8;
+  --color-slate-200: #E7E1D8;
+  --color-slate-300: #D5CDC1;
+
+  /* Ombres douces en couches, teintées du bleu de la marque. */
+  --shadow-2xs: 0 1px 1px rgba(15, 30, 58, 0.04);
+  --shadow-xs: 0 1px 2px rgba(15, 30, 58, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 30, 58, 0.04), 0 3px 10px -4px rgba(15, 30, 58, 0.08);
+  --shadow-md: 0 2px 4px -1px rgba(15, 30, 58, 0.05), 0 12px 28px -12px rgba(15, 30, 58, 0.16);
+  --shadow-lg: 0 4px 10px -4px rgba(15, 30, 58, 0.06), 0 22px 44px -18px rgba(15, 30, 58, 0.24);
+  --shadow-xl: 0 8px 18px -8px rgba(15, 30, 58, 0.08), 0 32px 64px -24px rgba(15, 30, 58, 0.3);
+  --shadow-2xl: 0 12px 24px -10px rgba(15, 30, 58, 0.1), 0 44px 80px -28px rgba(15, 30, 58, 0.36);
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE57;
+  --color-badge-blue: #1877F2;
+  --color-sponsored: #F59E0B;
+  --color-brand-gold: #C5A059;
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-scale-in: scale-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-right: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-left: slide-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  /* Fin sans transformation résiduelle : ne casse pas les éléments position: fixed. */
+  --animate-page: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-theme-swap: theme-swap 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+/* Entrée « ressort » : pastilles, notifications, éléments qui apparaissent. */
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+  100% { opacity: 1; transform: none; }
+}
+/* Icône du thème qui pivote en changeant. */
+@keyframes theme-swap {
+  0% { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  100% { opacity: 1; transform: none; }
+}
+/* Lévitation douce des halos décoratifs. */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+/* Battement du cœur à l'ajout en favori. */
+@keyframes heart-beat {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  60% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.animate-heart-beat {
+  animation: heart-beat 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Changement de thème : les couleurs glissent au lieu de basculer d'un coup. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease !important;
+}
+
+/* Reflet qui traverse un bouton principal au survol. */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .shine:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+
+/* Listes animées en cascade : chaque enfant apparaît un peu après le précédent. */
+.stagger > * {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 340ms; }
+
+/* Carte qui se soulève au survol (fiches, offres, tuiles). */
+.lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -12px rgba(15, 30, 58, 0.22);
+  }
+}
+
+/* Squelette de chargement premium. */
+.skeleton {
+  background: linear-gradient(90deg, #EEF2F6 0px, #F8FAFC 120px, #EEF2F6 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Fond des fenêtres modales. */
+.modal-backdrop {
+  animation: fade-in 0.2s ease-out both;
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop > * {
+  animation: scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root {
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.onboarding-shell {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+.onboarding-shell h1,
+.onboarding-shell h2,
+.onboarding-shell h3 {
+  font-family: var(--font-heading);
+}
+
+html,
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes storyProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.story-ring-unseen {
+  background: linear-gradient(135deg, #1877F2 0%, #25D366 55%, #F59E0B 100%);
+}
+
+.story-ring-seen {
+  background: #CBD5E1;
+}
+
+/* Custom Leaflet Price Pin */
+.actuhome-price-marker {
+  background: transparent;
+  border: none;
+}
+
+.actuhome-pin-pill {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #1E3A5F;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.actuhome-pin-pill:hover,
+.actuhome-pin-pill.active {
+  background: #1E3A5F;
+  color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+.actuhome-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #1E3A5F;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px rgba(30, 58, 95, 0.18), 0 6px 16px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.actuhome-cluster:hover,
+.actuhome-cluster.active {
+  transform: scale(1.1);
+  background: #C5A059;
+  box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.25), 0 6px 16px rgba(15, 23, 42, 0.25);
+}
+
+.actuhome-pin-pill.sponsored {
+  border-color: #F59E0B;
+}
+
+/* --- Finitions premium globales --- */
+::selection {
+  background: rgba(30, 58, 95, 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid #1E3A5F;
+  outline-offset: 2px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Barre de défilement discrète (ordinateur). */
+@media (hover: hover) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+    border: 3px solid #F8FAFC;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+}
+
+/* Respect du réglage « réduire les animations ». */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Finitions tactiles et confort mobile --- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a,
+button,
+label,
+summary,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+::selection {
+  background: rgba(30, 58, 95, 0.18);
+}
+/* Évite le zoom automatique d'iOS sur les champs (police < 16 px). */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+/* Révélation douce des sections longues au défilement. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Pastille de prix : largeur ajustée au texte, centrée sur la position du bien. */
+.actuhome-price-marker {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.actuhome-pin-pill {
+  display: inline-block;
+  width: max-content;
+}
+
+/* Barre de navigation du bas : un libellé ne passe jamais à la ligne et ne déborde
+   jamais sur la colonne voisine, quel que soit l'appareil ou la taille du texte. */
+:root[data-text="large"] nav[aria-label="Navigation mobile"] .text-\[11px\] {
+  font-size: 11px;
+}
+.ah-nav-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.ah-nav-short { display: none; }
+/* Écrans étroits (moins de 375 px) ou texte agrandi : « Compte » au lieu de « Mon compte ». */
+@media (max-width: 374px) {
+  .ah-nav-long { display: none; }
+  .ah-nav-short { display: inline; }
+}
+@media (max-width: 429px) {
+  :root[data-text="large"] .ah-nav-long { display: none; }
+  :root[data-text="large"] .ah-nav-short { display: inline; }
+}
+
+/* Documents juridiques (conditions, confidentialité). */
+.legal-prose ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.legal-prose li { position: relative; padding-left: 1.15rem; }
+.legal-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.72em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 9999px;
+  background: #C5A059;
+}
+.legal-prose strong { font-weight: 700; color: #0F1E3A; }
+.legal-prose a { font-weight: 600; color: var(--ah-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+
+
+/* ---------- Fonds chaleureux (Tarifs, paiement, statistiques) ---------- */
+.ah-warm-backdrop {
+  background: radial-gradient(1200px 500px at 50% -120px, #F3E9D2 0%, #FAF8F5 55%);
+}
+.ah-warm-page {
+  background-color: #FAF8F5;
+}
+/* Barres « Vues » du graphique. */
+.ah-chart-views { background-color: #10254D; }
+.ah-chart-views:hover { background-color: #2563EB; }
+
+/* ---------- Pages ouvertes dans l'application mobile ActuHome ---------- */
+/* Application 1.x (onglets natifs) : on masque la barre du site. La 2.x affiche le site tel quel. */
+:root[data-app-nav="native"] nav[aria-label="Navigation mobile"] { display: none; }
+/* Pas de lien de téléchargement de l'application… dans l'application. */
+:root[data-app="native"] a[href="/application"],
+:root[data-app="native"] .ah-web-only { display: none !important; }
+
+/* ------------------------------------------------------------------ */
+/* Actualités                                                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes ah-news-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ah-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Carte : légère ombre et zoom de la photo au survol. */
+.ah-news-card { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+.ah-news-card .ah-news-media { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .ah-news-card:hover { box-shadow: 0 12px 28px -18px rgba(15, 30, 58, 0.35); border-color: #D5CDC1; }
+  .ah-news-card:hover .ah-news-media { transform: scale(1.04); }
+}
+
+/* Apparition discrète des listes d'articles. */
+.ah-news-reveal > * { animation: ah-news-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ah-news-reveal > *:nth-child(2) { animation-delay: 70ms; }
+.ah-news-reveal > *:nth-child(3) { animation-delay: 140ms; }
+.ah-news-reveal > *:nth-child(n + 4) { animation-delay: 200ms; }
+
+/* Défilement continu des actualités vers la gauche ; pause au survol, au toucher ou au clavier. */
+.ah-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+.ah-marquee-track { animation: ah-marquee var(--ah-marquee-duration, 60s) linear infinite; }
+.ah-marquee:hover .ah-marquee-track,
+.ah-marquee:active .ah-marquee-track,
+.ah-marquee:focus-within .ah-marquee-track { animation-play-state: paused; }
+
+/* Animations réduites : liste fixe que l'on fait défiler au doigt, sans la copie. */
+@media (prefers-reduced-motion: reduce) {
+  .ah-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ah-marquee-track { animation: none; }
+  .ah-marquee-track > [aria-hidden="true"] { display: none; }
+}
+html[data-motion="reduced"] .ah-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+html[data-motion="reduced"] .ah-marquee-track { animation: none !important; }
+html[data-motion="reduced"] .ah-marquee-track > [aria-hidden="true"] { display: none; }
+html[data-motion="reduced"] .ah-news-reveal > * { animation: none !important; }
+
+/* ================================================================== */
+/* Identité premium (mode clair uniquement)                            */
+/* ================================================================== */
+
+html {
+  color-scheme: light;
+  background-color: #FAF8F5;
+}
+body {
+  background-color: #FAF8F5;
+  color: #0F172A;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+/* Titres principaux en serif de prestige. */
+h1,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+h1 { font-weight: 700; }
+
+/* Sélection et focus aux couleurs de la marque (navigation au clavier bien visible). */
+::selection { background: rgba(197, 160, 89, 0.3); color: #0F1E3A; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #C5A059;
+  outline-offset: 2px;
+}
+
+/* Filet doré (séparateurs, titres de section). */
+.ah-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.55), transparent);
+}
+.ah-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9A7A3A;
+}
+
+/* Liens de la barre de navigation (ordinateur) : texte sobre, soulignement doré pour la page active. */
+.ah-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.ah-nav-link:hover { color: #0F1E3A; background-color: rgba(15, 30, 58, 0.04); }
+.ah-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #C5A059;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ah-nav-link.is-active { color: #0F1E3A; }
+.ah-nav-link.is-active::after { transform: scaleX(1); }
+.ah-nav-link svg { color: #94A3B8; transition: color 0.2s ease; }
+.ah-nav-link:hover svg,
+.ah-nav-link.is-active svg { color: #C5A059; }
+
+/* Bouton principal : bleu nuit, reflet discret, léger soulèvement. */
+.ah-btn-primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -10px rgba(15, 30, 58, 0.55);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .ah-btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 26px -12px rgba(15, 30, 58, 0.6); }
+}
+.ah-btn-primary:active { transform: translateY(0) scale(0.98); }
+
+/* Onglet actif de la barre du bas (mobile) : pastille dorée au-dessus de l'icône. */
+.ah-tab { position: relative; }
+.ah-tab.is-active::before {
+  content: "";
+  position: absolute;
+  top: -0.375rem;
+  left: 50%;
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #C5A059;
+  transform: translateX(-50%);
+  animation: fade-in 0.3s ease-out both;
+}
+
+/* Carte d'annonce premium. */
+.ah-property-card {
+  border-color: #ECE6DD;
+  box-shadow: 0 1px 2px rgba(15, 30, 58, 0.04), 0 14px 32px -22px rgba(15, 30, 58, 0.28);
+}
+@media (hover: hover) {
+  .ah-property-card:hover {
+    border-color: rgba(197, 160, 89, 0.45);
+    box-shadow: 0 2px 4px rgba(15, 30, 58, 0.04), 0 26px 48px -26px rgba(15, 30, 58, 0.38);
+  }
+}
+.ah-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}

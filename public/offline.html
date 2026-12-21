@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1E3A5F" />
+    <title>Hors connexion · ActuHome</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(circle at 20% 15%, rgba(197,160,89,.18), transparent 40%), #F8FAFC;
+        color: #0F172A;
+      }
+      .card {
+        width: 100%; max-width: 380px; background: #fff; border: 1px solid #E2E8F0; border-radius: 24px;
+        padding: 32px 24px; text-align: center; box-shadow: 0 20px 40px -20px rgba(15,30,58,.25);
+        animation: up .45s cubic-bezier(.22,1,.36,1) both;
+      }
+      .icon {
+        width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 999px; display: grid; place-items: center;
+        background: linear-gradient(135deg, #1E3A5F, #2B5A8C); color: #fff;
+      }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { font-size: 14px; line-height: 22px; color: #64748B; margin: 0 0 22px; }
+      button {
+        height: 48px; width: 100%; border: 0; border-radius: 16px; background: #1E3A5F; color: #fff;
+        font-weight: 700; font-size: 15px; cursor: pointer;
+      }
+      @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="m2 2 20 20"/></svg>
+      </div>
+      <h1>Vous êtes hors connexion</h1>
+      <p>Cette page n’a pas encore été enregistrée sur votre appareil. Les pages déjà visitées restent disponibles. Réessayez dès que le réseau revient.</p>
+      <button type="button" onclick="location.reload()">Réessayer</button>
+    </main>
+    <script>
+      window.addEventListener("online", function () { location.reload(); });
+    </script>
+  </body>
+</html>

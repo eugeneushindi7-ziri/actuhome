@@ -1,0 +1,70 @@
+/* Thème ActuHome (mode clair uniquement) : couleur d'accent, texte agrandi, animations réduites. */
+/* Ces règles sont hors couche Tailwind : elles priment sur les utilitaires qu'elles remplacent. */
+
+:root {
+  --ah-accent: #1E3A5F; --ah-accent-hover: #162C49; --ah-accent-2: #2B5A8C; --ah-accent-deep: #10254D; --ah-accent-ink: #1E3A5F;
+}
+:root[data-accent="emerald"] { --ah-accent: #047857; --ah-accent-hover: #065F46; --ah-accent-2: #059669; --ah-accent-deep: #064E3B; --ah-accent-ink: #047857; }
+:root[data-accent="violet"] { --ah-accent: #5B3FA8; --ah-accent-hover: #4A3290; --ah-accent-2: #7357C9; --ah-accent-deep: #34226E; --ah-accent-ink: #5B3FA8; }
+:root[data-accent="terracotta"] { --ah-accent: #B4532A; --ah-accent-hover: #964421; --ah-accent-2: #CC6B3F; --ah-accent-deep: #6E3016; --ah-accent-ink: #B4532A; }
+
+
+@layer utilities {
+:where(:root) .bg-\[\#F8FAFC\] { background-color: #F7F4EF; }
+:where(:root) .hover\:bg-\[\#F8FAFC\]:hover { background-color: #F7F4EF; }
+:where(:root) .border-\[\#E2E8F0\] { border-color: #E7E1D8; }
+:where(:root) .bg-\[\#1E3A5F\] { background-color: var(--ah-accent); }
+:where(:root) .hover\:bg-\[\#1E3A5F\]:hover { background-color: var(--ah-accent); }
+:where(:root) .hover\:bg-\[\#162C49\]:hover { background-color: var(--ah-accent-hover); }
+:where(:root) .hover\:bg-\[\#173464\]:hover { background-color: var(--ah-accent-hover); }
+:where(:root) .hover\:bg-\[\#17304f\]:hover { background-color: var(--ah-accent-hover); }
+:where(:root) .bg-\[\#10254D\] { background-color: var(--ah-accent-deep); }
+:where(:root) .bg-\[\#0F1E3A\] { background-color: var(--ah-accent-deep); }
+:where(:root) .text-\[\#1E3A5F\] { color: var(--ah-accent-ink); }
+:where(:root) .hover\:text-\[\#1E3A5F\]:hover { color: var(--ah-accent-ink); }
+:where(:root) .border-\[\#1E3A5F\] { border-color: var(--ah-accent); }
+:where(:root) .hover\:border-\[\#1E3A5F\]:hover { border-color: var(--ah-accent); }
+:where(:root) .focus\:border-\[\#1E3A5F\]:focus { border-color: var(--ah-accent); }
+:where(:root) .ring-\[\#1E3A5F\] { --tw-ring-color: var(--ah-accent); }
+:where(:root) .from-\[\#1E3A5F\] { --tw-gradient-from: var(--ah-accent); }
+:where(:root) .to-\[\#1E3A5F\] { --tw-gradient-to: var(--ah-accent); }
+:where(:root) .via-\[\#1E3A5F\] { --tw-gradient-via: var(--ah-accent); }
+:where(:root) .to-\[\#2B5A8C\] { --tw-gradient-to: var(--ah-accent-2); }
+:where(:root) .via-\[\#2B5A8C\] { --tw-gradient-via: var(--ah-accent-2); }
+:where(:root) .via-\[\#315b86\] { --tw-gradient-via: var(--ah-accent-2); }
+:where(:root) .from-\[\#10254D\] { --tw-gradient-from: var(--ah-accent-deep); }
+:where(:root) .to-\[\#0B1B3A\] { --tw-gradient-to: var(--ah-accent-deep); }
+:where(:root) .bg-\[\#1E3A5F\]\/5 { background-color: color-mix(in oklab, var(--ah-accent) 5%, transparent); }
+:where(:root) .bg-\[\#1E3A5F\]\/8 { background-color: color-mix(in oklab, var(--ah-accent) 8%, transparent); }
+:where(:root) .bg-\[\#1E3A5F\]\/10 { background-color: color-mix(in oklab, var(--ah-accent) 10%, transparent); }
+:where(:root) .bg-\[\#1E3A5F\]\/85 { background-color: color-mix(in oklab, var(--ah-accent) 85%, transparent); }
+:where(:root) .bg-\[\#1E3A5F\]\/90 { background-color: color-mix(in oklab, var(--ah-accent) 90%, transparent); }
+:where(:root) .border-\[\#1E3A5F\]\/15 { border-color: color-mix(in oklab, var(--ah-accent) 15%, transparent); }
+:where(:root) .border-\[\#1E3A5F\]\/20 { border-color: color-mix(in oklab, var(--ah-accent) 20%, transparent); }
+:where(:root) .border-\[\#1E3A5F\]\/40 { border-color: color-mix(in oklab, var(--ah-accent) 40%, transparent); }
+:where(:root) .hover\:border-\[\#1E3A5F\]\/40:hover { border-color: color-mix(in oklab, var(--ah-accent) 40%, transparent); }
+:where(:root) .hover\:border-\[\#1E3A5F\]\/50:hover { border-color: color-mix(in oklab, var(--ah-accent) 50%, transparent); }
+:where(:root) .hover\:border-\[\#1E3A5F\]\/60:hover { border-color: color-mix(in oklab, var(--ah-accent) 60%, transparent); }
+:where(:root) .ring-\[\#1E3A5F\]\/10 { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 10%, transparent); }
+:where(:root) .focus\:ring-\[\#1E3A5F\]\/10:focus { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 10%, transparent); }
+:where(:root) .ring-\[\#1E3A5F\]\/15 { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 15%, transparent); }
+:where(:root) .ring-\[\#1E3A5F\]\/20 { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 20%, transparent); }
+:where(:root) .ring-\[\#1E3A5F\]\/25 { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 25%, transparent); }
+:where(:root) .hover\:ring-\[\#1E3A5F\]\/30:hover { --tw-ring-color: color-mix(in oklab, var(--ah-accent) 30%, transparent); }
+}
+
+/* ---------------- Texte agrandi ---------------- */
+:root[data-text="large"] { font-size: 112.5%; }
+:root[data-text="large"] .text-\[9px\] { font-size: 10.5px; }
+:root[data-text="large"] .text-\[10px\] { font-size: 11.5px; }
+:root[data-text="large"] .text-\[11px\] { font-size: 12.5px; }
+:root[data-text="large"] .text-\[13px\] { font-size: 14.5px; }
+:root[data-text="large"] .text-\[15px\] { font-size: 16.5px; }
+
+/* ---------------- Animations réduites (choix de l'utilisateur) ---------------- */
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

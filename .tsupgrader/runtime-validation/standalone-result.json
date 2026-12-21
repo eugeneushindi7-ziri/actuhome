@@ -1,0 +1,253 @@
+{
+  "planHash": "28f3c7aba6710175502197d4f01e50192e2043aa85a948059cc1ceb2d97e45be",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-12T14:56:53.9488863Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E actuhome@1.0.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 3299
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E actuhome@1.0.0 lint\r\n\u003E next lint\r\n\r\n\u0060next lint\u0060 is deprecated and will be removed in Next.js 16.\r\nFor new projects, use create-next-app to choose your preferred linter.\r\nFor existing projects, migrate to the ESLint CLI:\r\nnpx @next/codemod@canary next-lint-to-eslint-cli .\r\n\r\n\r\n./src/app/admin/page.tsx\r\n508:21  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/agences/[slug]/page.tsx\r\n101:13  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n112:17  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/layout.tsx\r\n40:9  Warning: Custom fonts not added in \u0060pages/_document.js\u0060 will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font\r\n\r\n./src/app/profil/page.tsx\r\n6:3  Warning: \u0027Building2\u0027 is defined but never used.  @typescript-eslint/no-unused-vars\r\n296:19  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n712:17  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/publier/page.tsx\r\n570:25  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n753:19  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/reels/page.tsx\r\n108:23  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n153:27  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/vendeur/page.tsx\r\n186:15  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost\n\u2026[truncated]",
+        "durationMs": 6856
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E actuhome@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v4.1.12 D:/Mes Codes/actuhome\r\n\r\n\r\n Test Files  16 passed (16)\r\n      Tests  111 passed (111)\r\n   Start at  15:53:50\r\n   Duration  2.00s (transform 1.08s, setup 0ms, import 1.89s, tests 213ms, environment 4ms)\r\n\r\n",
+        "durationMs": 3722,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 111,
+          "testsPassed": 111,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E actuhome@1.0.0 build\r\n\u003E next build\r\n\r\n   \u25B2 Next.js 15.5.29\r\n   - Environments: .env.local\r\n\r\n   Creating an optimized production build ...\r\n \u2713 Compiled successfully in 7.7s\r\n   Linting and checking validity of types ...\r\n\r\n./src/app/admin/page.tsx\r\n508:21  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/agences/[slug]/page.tsx\r\n101:13  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n112:17  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/layout.tsx\r\n40:9  Warning: Custom fonts not added in \u0060pages/_document.js\u0060 will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font\r\n\r\n./src/app/profil/page.tsx\r\n6:3  Warning: \u0027Building2\u0027 is defined but never used.  @typescript-eslint/no-unused-vars\r\n296:19  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n712:17  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/publier/page.tsx\r\n570:25  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n753:19  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/reels/page.tsx\r\n108:23  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n153:27  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\r\n\r\n./src/app/vendeur/page.tsx\r\n186:15  Warning: Using \u0060\u003Cimg\u003E\u0060 could result in slower LCP and higher bandwidth. Consider using \u0060\u003CImage /\u003E\u0060 from \u0060next/image\u0060 or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/mess\n\u2026[truncated]",
+        "durationMs": 43429
+      },
+      {
+        "name": "home-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "\u003Cprobe error: The operation was canceled.\u003E",
+        "durationMs": 120545
+      },
+      {
+        "name": "campaign-api-requires-authentication",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 401\n{\u0022error\u0022:\u0022Connectez-vous pour consulter vos campagnes.\u0022}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E actuhome@1.0.0 dev\r\n\u003E next dev --hostname 127.0.0.1 --port 3100\r\n\r\n   \u25B2 Next.js 15.5.29\r\n   - Local:        http://127.0.0.1:3100\r\n   - Network:      http://127.0.0.1:3100\r\n   - Environments: .env.local\r\n\r\n \u2713 Starting...\r\n \u2713 Ready in 10.1s\r\n \u25CB Compiling /api/campaigns ...\r\n \u2713 Compiled /api/campaigns in 3.2s (326 modules)\r\n GET /api/campaigns 401 in 3810ms\r\n",
+        "durationMs": 17395
+      }
+    ],
+    "executions": [
+      {
+        "source": "typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 16856,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 13536,
+          "Completed": true,
+          "ProcessesObserved": 11,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 19520,
+          "Completed": true,
+          "ProcessesObserved": 23,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {
+          "NEXT_TELEMETRY_DISABLED": "1"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 9984,
+          "Completed": true,
+          "ProcessesObserved": 26,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3100"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 16616,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      },
+      {
+        "source": "campaign-api-requires-authentication",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3100"
+        ],
+        "cwd": "D:\\Mes Codes\\actuhome",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 18308,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
